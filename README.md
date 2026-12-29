@@ -10,6 +10,7 @@ and private Storage attachments. Reserves keeps its existing browser-local data.
 - [Firebase rules deployment](FIREBASE-DEPLOYMENT.md)
 - [Carry-over and owner colours](CARRYOVER.md)
 - [Home Reserves](Inventory/README.md)
+- **2027 resolutions:** More → 2027 resolutions & destash. Personal, account-scoped device storage; export private backups separately. No Firebase changes or shared data migration.
 - [Gifts & occasions planner and required security deployment](docs/GIFTS-PLANNER.md)
 
 Development: Node 24 and Java 21. Run `npm ci --ignore-scripts`, `npm test`,
