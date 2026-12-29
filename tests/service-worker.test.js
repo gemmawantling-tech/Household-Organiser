@@ -75,6 +75,8 @@ test("warm app shell reopens offline and query strings do not create stale shell
     "https://example.test/Household-Organiser/ui.js",
   );
   assert.equal(await script.text(), "cached ./ui.js");
+  const resolutions = await w.request("https://example.test/Household-Organiser/resolutions.js");
+  assert.equal(await resolutions.text(), "cached ./resolutions.js");
 });
 test("only public shell and immutable Firebase scripts are cached; other apps and private requests bypass it", async () => {
   const w = worker();
