@@ -153,7 +153,7 @@
     button(fin,"Copy previous recorded balances",()=>{
       const prior=totals(data,current).prior;
       if(!Object.values(prior).some(x=>x!=null)){tell("Enter your opening balances first.",true);return}
-      if(Object.values(d.balances).some(x=>x!=null)&&!confirm("Replace this month's entered balances with the previous recorded amounts?"))return;
+      if(Object.values(monthData(data,current).balances).some(x=>x!=null)&&!confirm("Replace this month's entered balances with the previous recorded amounts?"))return;
       ensure().balances={...prior};persist();render();
     });
     const debt=section(p,"Credit card · scorched earth");
