@@ -26,7 +26,8 @@
     gifts = panel("Gifts"),
     lists = panel("Lists"),
     more = panel("More"),
-    audit = panel("Audit");
+    audit = panel("Audit"),
+    resolutions = panel("Resolutions");
   const summary = el("section", "summary-strip");
   summary.id = "homeSummary";
   summary.setAttribute("aria-label", "Today at a glance");
@@ -60,7 +61,7 @@
   more.append(el("h2", "view-title", "Your household"));
   const tools = el("section", "card settings-links");
   tools.innerHTML =
-    '<button id="openAudit">Monthly preparedness audit</button><button id="checkUpdates">Check for app updates</button><a href="./Family/">Earlier Family view</a>';
+    '<button id="openResolutions">2027 resolutions &amp; destash</button><button id="openAudit">Monthly preparedness audit</button><button id="checkUpdates">Check for app updates</button><a href="./Family/">Earlier Family view</a>';
   more.append(tools, $("backupCard"));
   const legacyNotice=el("p","settings-note","A snapshot from the previous app was kept in Backups below. Review it if any earlier device-only edits are missing.");legacyNotice.id="legacyRecoveryNotice";legacyNotice.hidden=true;$("backupCard").prepend(legacyNotice);
   const recoveries = el("details");
@@ -115,7 +116,7 @@
     addSheet.close();
     window.GiftsUI?.addGift();
   };
-  const viewPanels = { today, calendar, gifts, lists, more, audit };
+  const viewPanels = { today, calendar, gifts, lists, more, audit, resolutions };
   function show(name) {
     view = name;
     if (name === "today") selected = parseISO(iso(new Date()));
@@ -128,6 +129,7 @@
     }
     render();
     if (name === "gifts") window.GiftsUI?.render();
+    if (name === "resolutions") window.ResolutionsUI?.render();
     document.title =
       "Household Organiser · " + name.charAt(0).toUpperCase() + name.slice(1);
     viewPanels[name].focus({ preventScroll: true });
@@ -137,6 +139,7 @@
     .querySelectorAll("[data-view]")
     .forEach((b) => (b.onclick = () => show(b.dataset.view)));
   $("openAudit").onclick = () => show("audit");
+  $("openResolutions").onclick = () => show("resolutions");
   function eventCard(event) {
     const row = el("article", "event"),
       button = el(
@@ -316,10 +319,11 @@
     for (const [name, p] of Object.entries(viewPanels))
       p.hidden = name !== view;
     nav.querySelectorAll("[data-view]").forEach((b) => {
-      const active = b.dataset.view === (view === "audit" ? "more" : view);
+      const active = b.dataset.view === (["audit", "resolutions"].includes(view) ? "more" : view);
       if (active) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
     });
+    floatingAdd.hidden = view === "resolutions";
     let count = 0;
     for (const section of sections)
       count += itemsFor(section, date()).filter(

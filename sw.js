@@ -1,5 +1,5 @@
 /* Public app shell only. Household data and attachments are never cached here. */
-const CACHE = "household-organiser-ux-20261026-gifts-2";
+const CACHE = "household-organiser-ux-20261229-resolutions-1";
 const ROOT = new URL("./", self.location.href);
 const FILES = [
   "./",
@@ -7,6 +7,7 @@ const FILES = [
   "./events.js",
   "./gifts-model.js",
   "./gifts-ui.js",
+  "./resolutions.js",
   "./gifts-service.js",
   "./calendar.js",
   "./tasks.js",

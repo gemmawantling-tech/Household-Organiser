@@ -18,6 +18,7 @@ test("Gifts mobile planner: recipients, actions, joint costs, privacy, attachmen
     "gifts-model.js",
     "gifts-service.js",
     "gifts-ui.js",
+    "resolutions.js",
     "sw.js",
     "manifest.webmanifest",
     "icon-192.png",
